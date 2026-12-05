@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Portfolio</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #101716; color: #eef5f3; }
+  nav { display: flex; justify-content: center; gap: 24px; padding: 18px; background: #18211f; }
+  nav a { color: #eef5f3; text-decoration: none; }
+  nav a:hover { color: #3fc1ac; }
+  .page { display: none; max-width: 600px; margin: auto; padding: 40px 16px; text-align: center; }
+  .page.active { display: block; }
+  h1, h2 { color: #3fc1ac; margin-bottom: 16px; }
+  p { line-height: 1.6; }
+  .skill { background: #18211f; padding: 14px; margin: 10px 0; border-radius: 8px; }
+  input, textarea, button { width: 100%; padding: 12px; margin: 8px 0; border: 0; border-radius: 8px; font: inherit; }
+  button { background: #3fc1ac; color: #101716; font-weight: bold; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section id="home" class="page">
+  <h1>Hi, I'm Your Name</h1>
+  <p>I am learning web development and building projects.</p>
+</section>
+
+<section id="skills" class="page">
+  <h2>My Skills</h2>
+  <div class="skill">HTML</div>
+  <div class="skill">CSS</div>
+  <div class="skill">JavaScript</div>
+  <div class="skill">React</div>
+</section>
+
+<section id="contact" class="page">
+  <h2>Contact Me</h2>
+  <form id="form">
+    <input id="name" placeholder="Your name" required>
+    <textarea id="msg" rows="4" placeholder="Your message" required></textarea>
+    <button type="submit">Send Email</button>
+  </form>
+</section>
+
+<script>
+  const MY_EMAIL = "yourmail@example.com";
+
+  function showPage() {
+    const id = location.hash.slice(1) || "home";
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+  }
+  window.addEventListener("hashchange", showPage);
+  showPage();
+
+  document.getElementById("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("name").value;
+    const msg = document.getElementById("msg").value;
+    location.href = "mailto:" + MY_EMAIL +
+      "?subject=" + encodeURIComponent("Message from " + name) +
+      "&body=" + encodeURIComponent(msg);
+  });
+</script>
+</body>
+</html>
